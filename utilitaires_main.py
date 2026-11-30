@@ -74,11 +74,11 @@ def lire_texte(message):
         string: Le texte saisi par l'utilisateur
     """
 
-    nom = input(message).strip()
-    while nom == "":
+    texte = input(message).strip()
+    while texte == "":
         print(Fore.RED + f"Le nom ne peut pas être vide.")
-        nom = input(message).strip()
-    return nom
+        texte = input(message).strip()
+    return texte
 
 def normaliser(texte):
     """Prend un texte pour y enlerver les espaces autours, mettre en minuscule, 
