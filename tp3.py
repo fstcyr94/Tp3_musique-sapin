@@ -28,14 +28,12 @@ def conversion_vers_list_de_dictionnaires(liste):
     return list_dictionnaire
 
 
-def afficher_musique(dictionnaire_musique):  #à continuer après le dictionnaire
+def afficher_musique(dictionnaire_musique):
     """Affiche le solde du compte bancaire associé au nom d'utilisateur.
 
     Args:
         liste_musique (list): liste de comptes bancaires
     """
-
-    valide_choix = False
     afficher_separateur("-",50)
     print(f"{"#":>3} |{"Note":^6}|{"Fréquence":^11}|{"Intensité":^11}|{"Durée":>8}")
     afficher_separateur("-",50)
@@ -46,32 +44,46 @@ def afficher_musique(dictionnaire_musique):  #à continuer après le dictionnair
     afficher_separateur("-",50)
     temps_ms = 0
     for ligne in dictionnaire_musique:
-         temps_ms += ligne["duree"]
+        temps_ms += ligne["duree"]
     print(f"{len(dictionnaire_musique)} notes, {temps_ms/1000:.1f} s")
 
     print("")
 
     print("Répartition des notes")
-    afficher_separateur("-",25)
+    afficher_separateur("-",20)
     print(f"{"Note":<5}|{"Nombre":>7}")
-    afficher_separateur("-",25)
+    afficher_separateur("-",20)
     compteur = {}
     for ligne in dictionnaire_musique:
          if ligne["note"] in compteur:
               compteur[ligne["note"]] +=1
          else:
               compteur[ligne["note"]] = 1
-    print(compteur) # à travailler pour les mettres en ordre croissant
-    for note,nombre in compteur:
-        compteur.items()
-        print(f"{note} {note[1]}")
-    
+    for note,nombre in sorted(compteur.items(), key=lambda note: note[1], reverse=True):
+        print(f"{note:<5}|{nombre:>7}")
+    afficher_separateur("-",20)
+
 
 #def modifier_note(notes):
 
+def supprimer_note_csv(dictionnaire_musique):
+    """ferme le compte bancaire associé au nom de l'utilisateur
+    Enregistre dans un fichier .csv
 
-# def supprimer_notes(notes):
-
+    Args:
+        dictionnaire_musique (list): liste des comptes existants
+    """
+    note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ")
+    
+    valide_choix = False
+    while not valide_choix:
+        for ligne in range(len(dictionnaire_musique)):
+            if ligne == note_enlevee:
+                print(dictionnaire_musique[ligne])
+                dictionnaire_musique.pop(ligne)
+                sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+                print(f"Le compte de {ligne} a été fermé.")
+    
 ##########################################################
 #definition du main
 def main():
@@ -89,7 +101,8 @@ def main():
             # case 2 :
             # case 3 :
             # case 4 :
-            # case 5 :
+            case 5 :
+                supprimer_note_csv(dictionnaire_chanson)
             # case 6 :
             # case 7 :
             # case 0 :
