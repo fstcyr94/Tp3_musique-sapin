@@ -67,6 +67,16 @@ def afficher_musique(dictionnaire_musique):  #à continuer après le dictionnair
         print(f"{note} {note[1]}")
     
 
+def ajouter_note():
+    #afficher_titre("Ajouter une note")# ptetre jsp
+    nom = demander_nom("Votre nom: ")
+    solde = demander_montant("Votre solde actuel: ")
+    fichier_comptes.append([nom,solde])
+    sauvegarder_liste_csv(fichier_comptes, ENTETE_FICHIER, "comptes.csv")
+
+    print(f"Votre compte à été enregistré! Merci de votre confiance {nom}.")
+
+
 #def modifier_note(notes):
 
 
