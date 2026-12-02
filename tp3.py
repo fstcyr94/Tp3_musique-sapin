@@ -44,28 +44,145 @@ Date : 30/11/2026
 ##########################################################
 #imports
 from colorama import Fore, Style, init
-from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART
-from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json
+from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
+from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_bienvenue,afficher_separateur
 
 init(autoreset=True)
 
 
 ##########################################################
 #CONSTANTES
-
-
+LISTE_OPTIONS = ["1. Afficher la chanson", "2. Ajouter une note à la fin", "3. Insérer une note", "4. Modifier une note", "5. Supprimer une note", "7. Recommencer la chanson", "0. Quitter"]
+ENTETE = ["note", "intensite", "duree"]
 ##########################################################
 #fonctions
 
+def conversion_vers_list_de_dictionnaires(liste):
+    list_dictionnaire = []
+    for ligne in liste:
+         dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
+         list_dictionnaire.append(dictionnaire)
+    return list_dictionnaire
+
+
+def afficher_musique(dictionnaire_musique):
+    """Affiche le solde du compte bancaire associé au nom d'utilisateur.
+
+    Args:
+        liste_musique (list): liste de comptes bancaires
+    """
+    afficher_separateur("-",50)
+    print(f"{"#":>3} |{"Note":^6}|{"Fréquence":^11}|{"Intensité":^11}|{"Durée":>8}")
+    afficher_separateur("-",50)
+    afficheligne = 1
+    for ligne in dictionnaire_musique:
+            print(f"{afficheligne:>3} | {ligne["note"]:<5}|{ligne["intensite"]:>8} % |{ligne["duree"]:>5} ms")
+            afficheligne += 1
+    afficher_separateur("-",50)
+    temps_ms = 0
+    for ligne in dictionnaire_musique:
+        temps_ms += ligne["duree"]
+    print(f"{len(dictionnaire_musique)} notes, {temps_ms/1000:.1f} s")
+
+    print("")
+
+    print("Répartition des notes")
+    afficher_separateur("-",20)
+    print(f"{"Note":<5}|{"Nombre":>7}")
+    afficher_separateur("-",20)
+    compteur = {}
+    for ligne in dictionnaire_musique:
+         if ligne["note"] in compteur:
+              compteur[ligne["note"]] +=1
+         else:
+              compteur[ligne["note"]] = 1
+    for note,nombre in sorted(compteur.items(), key=lambda note: note[1], reverse=True):
+        print(f"{note:<5}|{nombre:>7}")
+    afficher_separateur("-",20)
+
+    print(compteur) # à travailler pour les mettres en ordre croissant
+    for note,nombre in compteur:
+        compteur.items()
+        print(f"{note} {note[1]}")
+    
+def demander_note(message, FREQUENCES):
+     valide = False
+     while not valide:
+        try:
+          choix = input(message).upper()
+          if choix in FREQUENCES:
+               print(f"Ton choix est: {choix} (bof)")
+               valide = True
+        except KeyError:
+               print("va chier")
+        return choix
+
+def demander_valeur(message, minimum=0, maximum=5000):
+    valide = False
+    while not valide:
+        try:
+            valeur = int(input(message))
+            if minimum <= valeur <= maximum:
+                valide = True
+            else:
+                print(f"Erreur : entrez un nombre entre {minimum} et {maximum}.")
+        except ValueError:
+            print("Erreur : ce n'est pas un nombre valide.")
+    return valeur       
+     
+
+def ajouter_note(dictionnaire_chanson): #doccccccc
+    note = demander_note("aweille le sol4: ", FREQUENCES)
+    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    dictionnaire_chanson.append({"note":note,"intensite":intensite,"duree":duree})
+    sauvegarder_liste_csv(dictionnaire_chanson,ENTETE,"chanson.csv")
+
+
 #def modifier_note(notes):
 
+def supprimer_note_csv(dictionnaire_musique):
+    """ferme le compte bancaire associé au nom de l'utilisateur
+    Enregistre dans un fichier .csv
 
-# def suppremier_notes(notes):
-
+    Args:
+        dictionnaire_musique (list): liste des comptes existants
+    """
+    note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ")
+    
+    valide_choix = False
+    while not valide_choix:
+        for ligne in range(len(dictionnaire_musique)):
+            if ligne == note_enlevee:
+                print(dictionnaire_musique[ligne])
+                dictionnaire_musique.pop(ligne)
+                sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+                print(f"Le compte de {ligne} a été fermé.")
+    
 ##########################################################
 #definition du main
+def main():
+    afficher_bienvenue("Le sapin musical",50)
+    sauvegarder_liste_csv(CHANSON_DEPART,ENTETE,"chanson.csv")
+    print(Fore.GREEN + f"Chanson.csv créé à partir de la chanson de départ.")
+    dictionnaire_chanson = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
+    choix = afficher_menu("",LISTE_OPTIONS)
+    valide = False
+    while not valide:
+        match choix:
+            case 1 :
+                afficher_musique(dictionnaire_chanson)
 
+            case 2 :
+                  ajouter_note(dictionnaire_chanson)
+            # case 3 :
+            # case 4 :
+            case 5 :
+                supprimer_note_csv(dictionnaire_chanson)
+            # case 6 :
+            # case 7 :
+            # case 0 :
 
 ##########################################################
 #appel du main
-
+main()

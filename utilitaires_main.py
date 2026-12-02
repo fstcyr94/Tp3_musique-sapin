@@ -247,7 +247,7 @@ def afficher_tableau(joueurs, pointages, seuil):
         print(f"{total_parties[i]:>8}")
     afficher_separateur("-")
 
-def afficher_menu(titre, options,texte):
+def afficher_menu(titre, options):
     """Affiche le menu selon l'option. 
 
     Args:
@@ -259,8 +259,8 @@ def afficher_menu(titre, options,texte):
     """
     print(titre)
     for i in range(len(options)):
-            print(f"{i+1} - {options[i]} {texte[i]}")
-    valeur = lire_entier("Votre choix : ",1, len(options))
+            print(f"{options[i]}")
+    valeur = lire_entier("Votre choix : ",0, len(options))
     return valeur
 #####################################################################
 #   Calculs
