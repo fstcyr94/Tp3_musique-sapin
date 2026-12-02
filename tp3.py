@@ -148,7 +148,7 @@ def supprimer_note_csv(dictionnaire_musique):
     for ligne in range(len(dictionnaire_musique)):
         if ligne == note_enlevee-1:
             dictionnaire_musique.pop(ligne)
-            sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,"chanson.csv")
             print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
 
 ##########################################################
