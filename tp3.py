@@ -1,15 +1,6 @@
-
-
-
-
-
-
-
-
-
 ######### FREQUENCES_REFERENCE_PROF + DEMI-TONS (~temporaire) ##########
-FREQUENCES = {
-      "-": 0,
+FREQUENCES_EXTENDED = {
+    "-": 0,
     "DO4": 262,
     "DOD4": 277,
     "RE4": 294,
@@ -131,12 +122,27 @@ def demander_valeur(message, minimum=0, maximum=5000):
     return valeur       
      
 
-def ajouter_note(dictionnaire_chanson): #doccccccc
+def ajouter_note(dictionnaire_musique): #doccccccc
     note = demander_note("aweille le sol4: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
-    dictionnaire_chanson.append({"note":note,"intensite":intensite,"duree":duree})
-    sauvegarder_liste_csv(dictionnaire_chanson,ENTETE,"chanson.csv")
+    dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
+    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+
+def inserer_note(dictionnaire_musique): #doccccccc
+
+    position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
+    note = demander_note("aweille le sol4: ", FREQUENCES)
+    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+
+    for ligne in range(len(dictionnaire_musique)):
+        if ligne == position_note -1:
+            print(dictionnaire_musique[ligne])
+            dictionnaire_musique.insert(ligne,{"note":note,"intensite":intensite,"duree":duree})
+            sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+            print(f"La note à la position {position_note} à été changé pour {note}.")
+    
 
 
 #def modifier_note(notes):
@@ -148,7 +154,7 @@ def supprimer_note_csv(dictionnaire_musique):
     Args:
         dictionnaire_musique (list): liste des comptes existants
     """
-    note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ")
+    note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
     
     valide_choix = False
     while not valide_choix:
@@ -174,8 +180,9 @@ def main():
                 afficher_musique(dictionnaire_chanson)
 
             case 2 :
-                  ajouter_note(dictionnaire_chanson)
-            # case 3 :
+                ajouter_note(dictionnaire_chanson)
+            case 3 :
+                inserer_note(dictionnaire_chanson)
             # case 4 :
             case 5 :
                 supprimer_note_csv(dictionnaire_chanson)
