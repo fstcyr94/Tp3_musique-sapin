@@ -144,6 +144,13 @@ def sauvegarder_liste_csv(liste_valeurs, liste_valeurs_entete,nom_de_ficher):
         ecrivain.writerow(liste_valeurs_entete)
         ecrivain.writerows(liste_valeurs)
 
+def sauvegarder_liste_dictionnaires_csv(liste_valeurs,nom_de_ficher):
+    with open(nom_de_ficher, "w", encoding="utf-8", newline="") as fichier:
+        ecrivain = csv.DictWriter(fichier, fieldnames=["note","intensite","duree"])
+        ecrivain.writerows(liste_valeurs)
+            
+
+
 def charger_liste_csv(nom_de_fichier):
     liste_valeurs = []
     with open(nom_de_fichier, "r", encoding="utf-8", newline="") as fichier:

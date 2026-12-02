@@ -1,10 +1,8 @@
-
-
-
-
-
-
-
+"""
+Auteurs : Francis St-Cyr et Emile Bousquet
+Sujet : Tp3 musique nowel
+Date : 30/11/2026
+"""
 
 
 ######### FREQUENCES_REFERENCE_PROF + DEMI-TONS (~temporaire) ##########
@@ -35,17 +33,13 @@ FREQUENCES = {
     "SI5": 988,
     "DO6": 1047,
 }
-"""
-Auteurs : Francis St-Cyr et Emile Bousquet
-Sujet : Tp3 musique nowel
-Date : 30/11/2026
-"""
+
 
 ##########################################################
 #imports
 from colorama import Fore, Style, init
 from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
-from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_bienvenue,afficher_separateur
+from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
 
 init(autoreset=True)
 
@@ -57,11 +51,12 @@ ENTETE = ["note", "intensite", "duree"]
 ##########################################################
 #fonctions
 
+
 def conversion_vers_list_de_dictionnaires(liste):
     list_dictionnaire = []
     for ligne in liste:
-         dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
-         list_dictionnaire.append(dictionnaire)
+        dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
+        list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
 
@@ -131,54 +126,54 @@ def demander_valeur(message, minimum=0, maximum=5000):
     return valeur       
      
 
-def ajouter_note(dictionnaire_chanson): #doccccccc
+def ajouter_note(dictionnaire_musique): #doccccccc
     note = demander_note("aweille le sol4: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
-    dictionnaire_chanson.append({"note":note,"intensite":intensite,"duree":duree})
-    sauvegarder_liste_csv(dictionnaire_chanson,ENTETE,"chanson.csv")
+    dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
+    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
 
 
 #def modifier_note(notes):
 
 def supprimer_note_csv(dictionnaire_musique):
-    """ferme le compte bancaire associé au nom de l'utilisateur
+    """Supprime la note à la position choisie par l'utilisateur
     Enregistre dans un fichier .csv
 
     Args:
-        dictionnaire_musique (list): liste des comptes existants
+        dictionnaire_musique (list): liste des notes de la chanson
     """
     note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ")
     
-    valide_choix = False
-    while not valide_choix:
-        for ligne in range(len(dictionnaire_musique)):
-            if ligne == note_enlevee:
-                print(dictionnaire_musique[ligne])
-                dictionnaire_musique.pop(ligne)
-                sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"comptes.csv")
-                print(f"Le compte de {ligne} a été fermé.")
-    
+    for ligne in range(len(dictionnaire_musique)):
+        if ligne == note_enlevee-1:
+            dictionnaire_musique.pop(ligne)
+            sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+            print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
+
 ##########################################################
 #definition du main
 def main():
     afficher_bienvenue("Le sapin musical",50)
     sauvegarder_liste_csv(CHANSON_DEPART,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv créé à partir de la chanson de départ.")
-    dictionnaire_chanson = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
+    dictionnaire_musique = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
     choix = afficher_menu("",LISTE_OPTIONS)
     valide = False
     while not valide:
         match choix:
             case 1 :
-                afficher_musique(dictionnaire_chanson)
+                afficher_musique(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
 
             case 2 :
-                  ajouter_note(dictionnaire_chanson)
+                  ajouter_note(dictionnaire_musique)
+                  choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
             # case 3 :
             # case 4 :
             case 5 :
-                supprimer_note_csv(dictionnaire_chanson)
+                supprimer_note_csv(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
             # case 6 :
             # case 7 :
             # case 0 :
