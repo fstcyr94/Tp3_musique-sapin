@@ -65,12 +65,12 @@ def afficher_musique(dictionnaire_musique):  #à continuer après le dictionnair
     for note,nombre in compteur:
         compteur.items()
         print(f"{note} {note[1]}")
-
+    
 
 #def modifier_note(notes):
 
 
-# def suppremier_notes(notes):
+# def supprimer_notes(notes):
 
 ##########################################################
 #definition du main
