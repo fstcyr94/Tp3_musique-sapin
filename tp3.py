@@ -186,7 +186,8 @@ def main():
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
                 
             case 3 :
-                inserer_note(dictionnaire_chanson)
+                inserer_note(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS)) 
             # case 4 :
             case 5 :
                 supprimer_note_csv(dictionnaire_musique)
