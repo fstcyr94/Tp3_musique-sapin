@@ -7,7 +7,7 @@ Date : 30/11/2026
 ##########################################################
 #imports
 from colorama import Fore, Style, init
-from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART
+from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
 from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_bienvenue,afficher_separateur
 
 init(autoreset=True)
@@ -63,15 +63,43 @@ def afficher_musique(dictionnaire_musique):
         print(f"{note:<5}|{nombre:>7}")
     afficher_separateur("-",20)
 
+    print(compteur) # à travailler pour les mettres en ordre croissant
+    for note,nombre in compteur:
+        compteur.items()
+        print(f"{note} {note[1]}")
+    
+def demander_note(message, FREQUENCES):
+     valide = False
+     while not valide:
+        try:
+          choix = input(message).upper()
+          if choix in FREQUENCES:
+               print(f"Ton choix est: {choix} (bof)")
+               valide = True
+        except KeyError:
+               print("va chier")
+        return choix
 
-def ajouter_note():
-    #afficher_titre("Ajouter une note")# ptetre jsp
-    nom = demander_nom("Votre nom: ")
-    solde = demander_montant("Votre solde actuel: ")
-    fichier_comptes.append([nom,solde])
-    sauvegarder_liste_csv(fichier_comptes, ENTETE_FICHIER, "comptes.csv")
+def demander_valeur(message, minimum=0, maximum=5000):
+    valide = False
+    while not valide:
+        try:
+            valeur = int(input(message))
+            if minimum <= valeur <= maximum:
+                valide = True
+            else:
+                print(f"Erreur : entrez un nombre entre {minimum} et {maximum}.")
+        except ValueError:
+            print("Erreur : ce n'est pas un nombre valide.")
+    return valeur       
+     
 
-    print(f"Votre compte à été enregistré! Merci de votre confiance {nom}.")
+def ajouter_note(dictionnaire_chanson):
+    note = demander_note("aweille le sol4: ", FREQUENCES)
+    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    dictionnaire_chanson.append({"note":note,"intensite":intensite,"duree":duree})
+    sauvegarder_liste_csv(dictionnaire_chanson,ENTETE,"chanson.csv")
 
 
 #def modifier_note(notes):
@@ -108,7 +136,8 @@ def main():
             case 1 :
                 afficher_musique(dictionnaire_chanson)
 
-            # case 2 :
+            case 2 :
+                  ajouter_note(dictionnaire_chanson)
             # case 3 :
             # case 4 :
             case 5 :
