@@ -94,7 +94,7 @@ def demander_valeur(message, minimum=0, maximum=5000):
     return valeur       
      
 
-def ajouter_note(dictionnaire_chanson):
+def ajouter_note(dictionnaire_chanson): #doccccccc
     note = demander_note("aweille le sol4: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
