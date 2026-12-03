@@ -190,7 +190,7 @@ def exporter_pour_sapin(dictionnaire_musique):
     valide = False
     while not valide:
         if choix == 1:
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,"chanson.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(f"nice")
             valide = True
         elif choix == 2:
@@ -234,7 +234,7 @@ def main():
             case 7 :
                 recommencer_chanson(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
-                
+
             case 0 :
                 print("Joyeux Noël! \U0001f332")
                 valide = True
