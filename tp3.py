@@ -184,6 +184,18 @@ def recommencer_chanson(dictionnaire_musique):
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv vidé.")
 
+def exporter_pour_sapin(dictionnaire_musique):
+    liste_options_export = ["1. Dominic","2. David"]
+    choix = afficher_menu("",liste_options_export)
+    valide = False
+    while not valide:
+        if choix == 1:
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,"chanson.csv")
+            print(f"nice")
+            valide = True
+        elif choix == 2:
+            print(f"nice mais json")
+
 ##########################################################
 #definition du main
 def main():
@@ -206,16 +218,23 @@ def main():
             case 3 :
                 inserer_note(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS)) 
+
             case 4 :
                 modifier_note(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+
             case 5 :
                 supprimer_note_csv(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
-            # case 6 :
+
+            case 6 :
+                exporter_pour_sapin(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+
             case 7 :
                 recommencer_chanson(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                
             case 0 :
                 print("Joyeux Noël! \U0001f332")
                 valide = True
