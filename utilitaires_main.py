@@ -144,9 +144,10 @@ def sauvegarder_liste_csv(liste_valeurs, liste_valeurs_entete,nom_de_ficher):
         ecrivain.writerow(liste_valeurs_entete)
         ecrivain.writerows(liste_valeurs)
 
-def sauvegarder_liste_dictionnaires_csv(liste_valeurs,nom_de_ficher):
+def sauvegarder_liste_dictionnaires_csv(liste_valeurs,liste_valeurs_entete,nom_de_ficher):
     with open(nom_de_ficher, "w", encoding="utf-8", newline="") as fichier:
         ecrivain = csv.DictWriter(fichier, fieldnames=["note","intensite","duree"])
+        ecrivain.writerow(liste_valeurs_entete)
         ecrivain.writerows(liste_valeurs)
             
 
@@ -267,7 +268,7 @@ def afficher_menu(titre, options):
     print(titre)
     for i in range(len(options)):
             print(f"{options[i]}")
-    valeur = lire_entier("Votre choix : ",0, len(options))
+    valeur = lire_entier("Votre choix : ",0, len(options)-1)
     return valeur
 #####################################################################
 #   Calculs

@@ -46,8 +46,8 @@ init(autoreset=True)
 
 ##########################################################
 #CONSTANTES
-LISTE_OPTIONS = ["1. Afficher la chanson", "2. Ajouter une note à la fin", "3. Insérer une note", "4. Modifier une note", "5. Supprimer une note", "7. Recommencer la chanson", "0. Quitter"]
-ENTETE = ["note", "intensite", "duree"]
+LISTE_OPTIONS = ["1. Afficher la chanson", "2. Ajouter une note à la fin", "3. Insérer une note", "4. Modifier une note", "5. Supprimer une note", "6. exporter pour le sapin","7. Recommencer la chanson", "0. Quitter"]
+ENTETE = {"note":"note", "intensite":"intensite","duree": "duree"}
 ##########################################################
 #fonctions
 
@@ -95,10 +95,6 @@ def afficher_musique(dictionnaire_musique):
         print(f"{note:<5}|{nombre:>7}")
     afficher_separateur("-",20)
 
-    print(compteur) # à travailler pour les mettres en ordre croissant
-    for note,nombre in compteur:
-        compteur.items()
-        print(f"{note} {note[1]}")
     
 def demander_note(message, FREQUENCES):
      valide = False
@@ -131,7 +127,7 @@ def ajouter_note(dictionnaire_musique): #doccccccc
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
     dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
-    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
 
 def inserer_note(dictionnaire_musique): #doccccccc
 
@@ -144,12 +140,29 @@ def inserer_note(dictionnaire_musique): #doccccccc
         if ligne == position_note -1:
             print(dictionnaire_musique[ligne])
             dictionnaire_musique.insert(ligne,{"note":note,"intensite":intensite,"duree":duree})
-            sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(f"La note à la position {position_note} à été changé pour {note}.")
     
 
+def modifier_note(dictionnaire_musique):
+    """Modifie la note, l'intensité et la durée selon ce que l'utilisateur décide à la position choisie par l'utilisateur dans la chanson.
 
-#def modifier_note(notes):
+    Args:
+        dictionnaire_musique (list): Liste de dictionnaire représentant les notes de la chanson
+    """
+    position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
+    note = demander_note("aweille le sol4: ", FREQUENCES)
+    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+
+    for ligne in range(len(dictionnaire_musique)):
+        if ligne == position_note -1:
+            print(dictionnaire_musique[ligne])
+            dictionnaire_musique[ligne]["note"]=note
+            dictionnaire_musique[ligne]["intensite"]=intensite
+            dictionnaire_musique[ligne]["duree"]=duree
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+            print(f"La note à la position {position_note} à été changé pour {note}.")
 
 def supprimer_note_csv(dictionnaire_musique):
     """Supprime la note à la position choisie par l'utilisateur
@@ -163,8 +176,13 @@ def supprimer_note_csv(dictionnaire_musique):
     for ligne in range(len(dictionnaire_musique)):
         if ligne == note_enlevee-1:
             dictionnaire_musique.pop(ligne)
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,"chanson.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
+            
+def recommencer_chanson(dictionnaire_musique):
+    dictionnaire_musique = []
+    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+    print(Fore.GREEN + f"Chanson.csv vidé.")
 
 ##########################################################
 #definition du main
@@ -188,13 +206,20 @@ def main():
             case 3 :
                 inserer_note(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS)) 
-            # case 4 :
+            case 4 :
+                modifier_note(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
             case 5 :
                 supprimer_note_csv(dictionnaire_musique)
                 choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
             # case 6 :
-            # case 7 :
-            # case 0 :
+            case 7 :
+                recommencer_chanson(dictionnaire_musique)
+                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+            case 0 :
+                print("Joyeux Noël! \U0001f332")
+                valide = True
+            
 
 ##########################################################
 #appel du main
