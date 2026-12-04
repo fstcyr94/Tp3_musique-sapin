@@ -131,8 +131,12 @@ def ajouter_note(dictionnaire_musique): #doccccccc
 
 def inserer_note(dictionnaire_musique): #doccccccc
 
-    position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
-    note = demander_note("aweille le sol4: ", FREQUENCES)
+    if len(dictionnaire_musique) == 0:
+        print("Commencez cette chanson vierge!")
+        position_note = 1
+    else:
+        position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)+1}) : ",1,len(dictionnaire_musique)+1)
+    note = demander_note("Note: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
@@ -161,7 +165,7 @@ def modifier_note(dictionnaire_musique):
             dictionnaire_musique[ligne]["note"]=note
             dictionnaire_musique[ligne]["intensite"]=intensite
             dictionnaire_musique[ligne]["duree"]=duree
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"comptes.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(f"La note à la position {position_note} à été changé pour {note}.")
 
 def supprimer_note_csv(dictionnaire_musique):
@@ -183,6 +187,7 @@ def recommencer_chanson(dictionnaire_musique):
     dictionnaire_musique = []
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv vidé.")
+    return dictionnaire_musique
 
 def exporter_pour_sapin(dictionnaire_musique):
     liste_options_export = ["1. Dominic","2. David"]
@@ -209,31 +214,31 @@ def main():
         match choix:
             case 1 :
                 afficher_musique(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
                 ajouter_note(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                choix = afficher_menu("",LISTE_OPTIONS)
                 
             case 3 :
                 inserer_note(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS)) 
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 4 :
                 modifier_note(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 5 :
                 supprimer_note_csv(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 6 :
                 exporter_pour_sapin(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 7 :
-                recommencer_chanson(dictionnaire_musique)
-                choix = lire_entier(f"Votre choix : ",0,len(LISTE_OPTIONS))
+                dictionnaire_musique = recommencer_chanson(dictionnaire_musique)
+                choix = afficher_menu("",LISTE_OPTIONS)
 
             case 0 :
                 print("Joyeux Noël! \U0001f332")
