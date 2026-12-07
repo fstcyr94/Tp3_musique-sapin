@@ -55,7 +55,9 @@ ENTETE = {"note":"note", "intensite":"intensite","duree": "duree"}
 def conversion_vers_list_de_dictionnaires(liste):
     list_dictionnaire = []
     for ligne in liste:
-        dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
+        if ligne[0] in FREQUENCES_EXTENDED.keys():
+            frequence = FREQUENCES_EXTENDED[ligne[0]]
+        dictionnaire = {"note":ligne[0],"frequence":frequence,"intensite":ligne[1],"duree":ligne[2]}
         list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
@@ -76,7 +78,7 @@ def afficher_musique(dictionnaire_musique):
     afficher_separateur("-",50)
     afficheligne = 1
     for ligne in dictionnaire_musique:
-            print(f"{afficheligne:>3} | {ligne["note"]:<5}|{ligne["intensite"]:>8} % |{ligne["duree"]:>5} ms")
+            print(f"{afficheligne:>3} | {ligne["note"]:<5}|{ligne["frequence"]:>10} |{ligne["intensite"]:>8} % |{ligne["duree"]:>5} ms")
             afficheligne += 1
     afficher_separateur("-",50)
     temps_ms = 0
@@ -160,7 +162,7 @@ def inserer_note(dictionnaire_musique): #doccccccc
         position_note = 1
     else:
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)+1}) : ",1,len(dictionnaire_musique)+1)
-    note = demander_note("Note: ", FREQUENCES)
+    note = demander_note("Note: ", FREQUENCES_EXTENDED)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
