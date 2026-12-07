@@ -146,7 +146,7 @@ def demander_duree(message, minimum=0, maximum=5000):
      
 
 def ajouter_note(dictionnaire_musique): #doccccccc
-    note = demander_note("aweille le sol4: ", FREQUENCES)
+    note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
     dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
@@ -183,7 +183,7 @@ def modifier_note(dictionnaire_musique):
         dictionnaire_musique (list): Liste de dictionnaire représentant les notes de la chanson
     """
     position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
-    note = demander_note("aweille le sol4: ", FREQUENCES)
+    note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
     duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
