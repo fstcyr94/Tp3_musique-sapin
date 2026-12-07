@@ -12,8 +12,8 @@ init(autoreset=True)
 #####################################################################
 #Constantes
 #####################################################################
-LETTRES_AVEC_ACCENT = "àâäéèêëîïôöùûüÿç-"
-LETTRE_SANS_ACCENT =  "aaaeeeeiioouuuyc "
+LETTRES_AVEC_ACCENT = "àâäéèêëîïôöùûüÿç-01"
+LETTRE_SANS_ACCENT =  "aaaeeeeiioouuuyc oi"
 
 #####################################################################
 #   validation de données

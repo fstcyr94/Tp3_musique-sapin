@@ -59,12 +59,17 @@ def conversion_vers_list_de_dictionnaires(liste):
         list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
+def calculer_duree_chanson(dictionnaire_musique):
+    duree_chanson = 0
+    for ligne in dictionnaire_musique:
+        duree_chanson += ligne["duree"]
+    return duree_chanson
 
 def afficher_musique(dictionnaire_musique):
     """Affiche le solde du compte bancaire associé au nom d'utilisateur.
 
     Args:
-        liste_musique (list): liste de comptes bancaires
+        liste_musique (list): liste de notes
     """
     afficher_separateur("-",50)
     print(f"{"#":>3} |{"Note":^6}|{"Fréquence":^11}|{"Intensité":^11}|{"Durée":>8}")
@@ -128,6 +133,8 @@ def ajouter_note(dictionnaire_musique): #doccccccc
     duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
     dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    return duree_chanson
 
 def inserer_note(dictionnaire_musique): #doccccccc
 
@@ -146,6 +153,8 @@ def inserer_note(dictionnaire_musique): #doccccccc
             dictionnaire_musique.insert(ligne,{"note":note,"intensite":intensite,"duree":duree})
             sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(f"La note à la position {position_note} à été changé pour {note}.")
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    return duree_chanson
     
 
 def modifier_note(dictionnaire_musique):
@@ -167,6 +176,8 @@ def modifier_note(dictionnaire_musique):
             dictionnaire_musique[ligne]["duree"]=duree
             sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(f"La note à la position {position_note} à été changé pour {note}.")
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    return duree_chanson
 
 def supprimer_note_csv(dictionnaire_musique):
     """Supprime la note à la position choisie par l'utilisateur
@@ -182,12 +193,15 @@ def supprimer_note_csv(dictionnaire_musique):
             dictionnaire_musique.pop(ligne)
             sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
             print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    return duree_chanson
             
 def recommencer_chanson(dictionnaire_musique):
     dictionnaire_musique = []
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv vidé.")
-    return dictionnaire_musique
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    return dictionnaire_musique, duree_chanson
 
 def exporter_pour_sapin(dictionnaire_musique):
     liste_options_export = ["1. Dominic","2. David"]
@@ -207,7 +221,9 @@ def main():
     afficher_bienvenue("Le sapin musical",50)
     sauvegarder_liste_csv(CHANSON_DEPART,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv créé à partir de la chanson de départ.")
+    sauvegarder_liste_json(CHANSON_DEPART,"chanson.json")
     dictionnaire_musique = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     choix = afficher_menu("",LISTE_OPTIONS)
     valide = False
     while not valide:
@@ -217,19 +233,19 @@ def main():
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
-                ajouter_note(dictionnaire_musique)
+                duree_chanson = ajouter_note(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
                 
             case 3 :
-                inserer_note(dictionnaire_musique)
+                duree_chanson = inserer_note(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 4 :
-                modifier_note(dictionnaire_musique)
+                duree_chanson = modifier_note(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 5 :
-                supprimer_note_csv(dictionnaire_musique)
+                duree_chanson = supprimer_note_csv(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 6 :
@@ -237,7 +253,7 @@ def main():
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 7 :
-                dictionnaire_musique = recommencer_chanson(dictionnaire_musique)
+                dictionnaire_musique,duree_chanson = recommencer_chanson(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 0 :
