@@ -270,6 +270,22 @@ def afficher_menu(titre, options):
             print(f"{options[i]}")
     valeur = lire_entier("Votre choix : ",0, len(options)-1)
     return valeur
+
+def afficher_menu_export(titre, options):
+    """Affiche le menu selon l'option. 
+
+    Args:
+        titre (str): Le message affiché à l'utilisateur.
+        options (list): la liste de l'option désiré.
+
+    Returns:
+        int: Le nombre saisi.
+    """
+    print(titre)
+    for i in range(len(options)):
+            print(f"{options[i]}")
+    valeur = lire_entier("Votre choix : ",1, len(options))
+    return valeur
 #####################################################################
 #   Calculs
 #####################################################################

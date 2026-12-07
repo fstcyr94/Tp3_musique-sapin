@@ -39,7 +39,7 @@ FREQUENCES_EXTENDED = {
 #imports
 from colorama import Fore, Style, init
 from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
-from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
+from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_menu_export,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
 
 init(autoreset=True)
 
@@ -97,18 +97,21 @@ def afficher_musique(dictionnaire_musique):
 
     
 def demander_note(message, FREQUENCES):
-     valide = False
-     while not valide:
+    valide = False
+    while not valide:
         try:
           choix = input(message).upper()
           if choix in FREQUENCES:
                print(f"Ton choix est: {choix} (bof)")
                valide = True
+          else:
+              print(Fore.RED+"cette note est invalide")
         except KeyError:
                print("va chier")
-        return choix
+    return choix
+    
 
-def demander_valeur(message, minimum=0, maximum=5000):
+def demander_valeur(message, minimum=0, maximum=5000): #utilisé majoritairement pour demander l'intensité d'une note/LED
     valide = False
     while not valide:
         try:
@@ -119,15 +122,29 @@ def demander_valeur(message, minimum=0, maximum=5000):
                 print(f"Erreur : entrez un nombre entre {minimum} et {maximum}.")
         except ValueError:
             print("Erreur : ce n'est pas un nombre valide.")
-    return valeur       
+    return valeur
+
+def demander_duree(message, minimum=0, maximum=5000):
+    valide = False
+    while not valide:
+        try:
+            valeur = int(input(message))
+            if minimum <= valeur <= maximum and valeur %DUREE_PAS == 0:
+                valide = True
+            else:
+                print(f"Erreur : entrez un nombre entre {minimum} et {maximum} (interval de {DUREE_PAS} seulement).")
+        except ValueError:
+            print("Erreur : ce n'est pas un nombre valide.")
+    return valeur      
      
 
 def ajouter_note(dictionnaire_musique): #doccccccc
     note = demander_note("aweille le sol4: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
     dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+
 
 def inserer_note(dictionnaire_musique): #doccccccc
 
@@ -138,7 +155,7 @@ def inserer_note(dictionnaire_musique): #doccccccc
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)+1}) : ",1,len(dictionnaire_musique)+1)
     note = demander_note("Note: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
     for ligne in range(len(dictionnaire_musique)):
         if ligne == position_note -1:
@@ -157,7 +174,7 @@ def modifier_note(dictionnaire_musique):
     position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
     note = demander_note("aweille le sol4: ", FREQUENCES)
     intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_valeur(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
     for ligne in range(len(dictionnaire_musique)):
         if ligne == position_note -1:
@@ -191,7 +208,7 @@ def recommencer_chanson(dictionnaire_musique):
 
 def exporter_pour_sapin(dictionnaire_musique):
     liste_options_export = ["1. Dominic","2. David"]
-    choix = afficher_menu("",liste_options_export)
+    choix = afficher_menu_export("",liste_options_export)
     valide = False
     while not valide:
         if choix == 1:
@@ -199,7 +216,9 @@ def exporter_pour_sapin(dictionnaire_musique):
             print(f"nice")
             valide = True
         elif choix == 2:
+            sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
             print(f"nice mais json")
+            valide = True
 
 ##########################################################
 #definition du main
@@ -217,8 +236,8 @@ def main():
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
-                ajouter_note(dictionnaire_musique)
-                choix = afficher_menu("",LISTE_OPTIONS)
+                 ajouter_note(dictionnaire_musique)
+                 choix = afficher_menu("",LISTE_OPTIONS)
                 
             case 3 :
                 inserer_note(dictionnaire_musique)
