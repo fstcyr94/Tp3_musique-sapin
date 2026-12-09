@@ -276,7 +276,8 @@ def main():
     sauvegarder_liste_csv(CHANSON_DEPART,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv créé à partir de la chanson de départ.")
     sauvegarder_liste_json(CHANSON_DEPART,"chanson.json")
-    dictionnaire_musique = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
+    print(Fore.GREEN + f"Chanson.json créé à partir de la chanson de départ.")
+    dictionnaire_musique = conversion_vers_list_de_dictionnaires_exportation(CHANSON_DEPART)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     choix = afficher_menu("",LISTE_OPTIONS)
     valide = False
