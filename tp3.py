@@ -209,7 +209,16 @@ def demander_duree(message, minimum=0, maximum=5000):
     return valeur      
      
 
-def ajouter_note(dictionnaire_musique): #doccccccc
+def ajouter_note(dictionnaire_musique):
+    """ajouter une note à travers le fichier csv
+
+    Args:
+        dictionnaire_musique (list): liste de dictionnaires contenant les notes de la chanson 
+
+    Returns:
+        int: retourne la durée totale de la chanson (ms) après modification
+    """
+
     note = demander_note("Note : ", FREQUENCES_EXTENDED)
     intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
