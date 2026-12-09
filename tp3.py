@@ -179,14 +179,14 @@ def demander_duree(message, minimum=0, maximum=5000):
      
 
 def ajouter_note(dictionnaire_musique): #doccccccc
-    note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
-    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+    note = demander_note("Note : ", FREQUENCES_EXTENDED)
+    intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     valide = False   
     while not valide:
-        duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+        duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
         if duree_chanson + duree >= DUREE_CHANSON_MAX:
-            print(f"La durée actuelle de la chanson est de {duree_chanson} alors la durée de la note à ajouter peux être au max {DUREE_CHANSON_MAX-duree_chanson}ms")
+            print(f"La durée actuelle de la chanson est de {duree_chanson} alors la durée de la note à ajouter peut être au max {DUREE_CHANSON_MAX-duree_chanson}ms")
         else:
             dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
             valide = True
@@ -204,7 +204,15 @@ def inserer_note(dictionnaire_musique): #doccccccc
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)+1}) : ",1,len(dictionnaire_musique)+1)
     note = demander_note("Note : ", FREQUENCES_EXTENDED)
     intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
+    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+    valide = False   
+    while not valide:
+        duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
+        if duree_chanson + duree >= DUREE_CHANSON_MAX:
+            print(f"La durée actuelle de la chanson est de {duree_chanson} alors la durée de la note à insérer peut être au max {DUREE_CHANSON_MAX-duree_chanson}ms")
+        else:
+            dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
+            valide = True
 
     for ligne in range(len(dictionnaire_musique)):
         if ligne == position_note -1:
@@ -228,7 +236,15 @@ def modifier_note(dictionnaire_musique):
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
         note = demander_note("Note : ", FREQUENCES_EXTENDED)
         intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
-        duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
+        duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+        valide = False   
+        while not valide:
+            duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
+            if duree_chanson + duree >= DUREE_CHANSON_MAX:
+                print(f"La durée actuelle de la chanson est de {duree_chanson} alors la durée de la note à insérer peut être au max {DUREE_CHANSON_MAX-duree_chanson}ms")
+            else:
+                dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
+                valide = True
 
         for ligne in range(len(dictionnaire_musique)):
             if ligne == position_note -1:
