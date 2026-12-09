@@ -39,7 +39,7 @@ FREQUENCES_EXTENDED = {
 #imports
 from colorama import Fore, Style, init
 from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
-from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_menu_export,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
+from utilitaires import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_menu_export,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
 
 init(autoreset=True)
 
@@ -63,13 +63,13 @@ def conversion_vers_list_de_dictionnaires(liste):
     """
     list_dictionnaire = []
     for ligne in liste:
-        if ligne[0] in FREQUENCES_EXTENDED.keys():
-            frequence = FREQUENCES_EXTENDED[ligne[0]]
-        dictionnaire = {"note":ligne[0],"frequence":frequence,"intensite":ligne[1],"duree":ligne[2]}
+        if ligne["note"] in FREQUENCES_EXTENDED.keys():
+            frequence = FREQUENCES_EXTENDED[ligne["note"]]
+        dictionnaire = {"note":ligne["note"],"frequence":frequence,"intensite":ligne["intensite"],"duree":ligne["duree"]}
         list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
-def conversion_vers_list_de_dictionnaires_exportation(liste):
+def conversion_vers_list_de_dictionnaires_depart(liste):
     """Convertit la liste de liste en liste de dictionnaires avec le formatage pour la sauvegarde dans les .csv et les .json
     pour la lecture avec le site et le sapin de noël
 
@@ -85,6 +85,22 @@ def conversion_vers_list_de_dictionnaires_exportation(liste):
         list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
+def conversion_vers_list_de_dictionnaires_exportation(liste):
+    """Convertit la liste de liste en liste de dictionnaires avec le formatage pour la sauvegarde dans les .csv et les .json
+    pour la lecture avec le site et le sapin de noël
+
+    Args:
+        liste (list): La liste a à convertir
+
+    Returns:
+        list: Liste de dictionnaires formaté pour la sauvegarde
+    """
+    list_dictionnaire = []
+    for ligne in liste:
+        dictionnaire = {"note":ligne["note"],"intensite":ligne["intensite"],"duree":ligne["duree"]}
+        list_dictionnaire.append(dictionnaire)
+    return list_dictionnaire
+
 
 def calculer_duree_chanson(dictionnaire_musique):
     """Calcule la durée totale de la chanson en ms
@@ -97,7 +113,7 @@ def calculer_duree_chanson(dictionnaire_musique):
     """
     duree_chanson = 0
     for ligne in dictionnaire_musique:
-        duree_chanson += ligne["duree"]
+        duree_chanson += int(ligne["duree"])
     return duree_chanson
 
 def afficher_musique(dictionnaire_musique):
@@ -116,7 +132,7 @@ def afficher_musique(dictionnaire_musique):
     afficher_separateur("-",50)
     temps_ms = 0
     for ligne in dictionnaire_musique:
-        temps_ms += ligne["duree"]
+        temps_ms += int(ligne["duree"])
     print(f"{len(dictionnaire_musique)} notes, {temps_ms/1000:.1f} s")
 
     print("")
@@ -357,31 +373,32 @@ def exporter_pour_sapin(dictionnaire_musique):
         while not valide:
             if choix == 1:
                 sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-                print(f"Votre chanson à été exportée au format csv")
+                print(Fore.GREEN + f"Votre chanson à été exportée au format csv")
                 valide = True
             elif choix == 2:
                 sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
-                print(f"Votre chanson à été exportée au format json")
+                print(Fore.GREEN +f"Votre chanson à été exportée au format json")
                 valide = True
 
 ##########################################################
 #definition du main
 def main():
     afficher_bienvenue("Le sapin musical",50)
-    sauvegarder_liste_csv(CHANSON_DEPART,ENTETE,"chanson.csv")
+    dictionnaire_musique = charger_liste_csv("chanson.csv")
+    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv créé à partir de la chanson de départ.")
-    sauvegarder_liste_json(CHANSON_DEPART,"chanson.json")
+    sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
     print(Fore.GREEN + f"Chanson.json créé à partir de la chanson de départ.")
-    dictionnaire_musique = conversion_vers_list_de_dictionnaires_exportation(CHANSON_DEPART)
+    dictionnaire_musique = conversion_vers_list_de_dictionnaires_depart(dictionnaire_musique)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     choix = afficher_menu("",LISTE_OPTIONS)
     valide = False
     while not valide:
         match choix:
             case 1 :
-                dictionnaire_musique = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
+                dictionnaire_musique = conversion_vers_list_de_dictionnaires(dictionnaire_musique)
                 afficher_musique(dictionnaire_musique)
-                dictionnaire_musique = conversion_vers_list_de_dictionnaires_exportation(CHANSON_DEPART)
+                dictionnaire_musique = conversion_vers_list_de_dictionnaires_exportation(dictionnaire_musique)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
