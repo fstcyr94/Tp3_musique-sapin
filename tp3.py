@@ -53,6 +53,14 @@ ENTETE = {"note":"note", "intensite":"intensite","duree": "duree"}
 
 
 def conversion_vers_list_de_dictionnaires(liste):
+    """Convertit la liste de liste en liste de dictionnaires avec le formatage pour l'affichage des notes
+
+    Args:
+        liste (list): La liste a à convertir
+
+    Returns:
+        list: Liste de dictionnaires formaté pour l'affichage des notes
+    """
     list_dictionnaire = []
     for ligne in liste:
         if ligne[0] in FREQUENCES_EXTENDED.keys():
@@ -62,6 +70,15 @@ def conversion_vers_list_de_dictionnaires(liste):
     return list_dictionnaire
 
 def conversion_vers_list_de_dictionnaires_exportation(liste):
+    """Convertit la liste de liste en liste de dictionnaires avec le formatage pour la sauvegarde dans les .csv et les .json
+    pour la lecture avec le site et le sapin de noël
+
+    Args:
+        liste (list): La liste a à convertir
+
+    Returns:
+        list: Liste de dictionnaires formaté pour la sauvegarde
+    """
     list_dictionnaire = []
     for ligne in liste:
         dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
@@ -70,6 +87,14 @@ def conversion_vers_list_de_dictionnaires_exportation(liste):
 
 
 def calculer_duree_chanson(dictionnaire_musique):
+    """Calcule la durée totale de la chanson en ms
+
+    Args:
+        dictionnaire_musique (list): liste de dictionnaires des notes de la chanson
+
+    Returns:
+        int: la durée totale de la chanson en ms
+    """
     duree_chanson = 0
     for ligne in dictionnaire_musique:
         duree_chanson += ligne["duree"]
@@ -177,9 +202,9 @@ def inserer_note(dictionnaire_musique): #doccccccc
         position_note = 1
     else:
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)+1}) : ",1,len(dictionnaire_musique)+1)
-    note = demander_note("Note: ", FREQUENCES_EXTENDED)
-    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    note = demander_note("Note : ", FREQUENCES_EXTENDED)
+    intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
+    duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
 
     for ligne in range(len(dictionnaire_musique)):
         if ligne == position_note -1:
@@ -201,9 +226,9 @@ def modifier_note(dictionnaire_musique):
         print(Fore.RED + f"Erreur : la chanson est vide.")
     else:
         position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
-        note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
-        intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-        duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+        note = demander_note("Note : ", FREQUENCES_EXTENDED)
+        intensite = demander_valeur(f"  Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX} %) : ", INTENSITE_MIN, INTENSITE_MAX)
+        duree = demander_duree(f"  Durée ({DUREE_MIN} à {DUREE_MAX} ms, par pas de {DUREE_MIN}) : ", DUREE_MIN, DUREE_MAX)
 
         for ligne in range(len(dictionnaire_musique)):
             if ligne == position_note -1:
