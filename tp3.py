@@ -61,6 +61,14 @@ def conversion_vers_list_de_dictionnaires(liste):
         list_dictionnaire.append(dictionnaire)
     return list_dictionnaire
 
+def conversion_vers_list_de_dictionnaires_exportation(liste):
+    list_dictionnaire = []
+    for ligne in liste:
+        dictionnaire = {"note":ligne[0],"intensite":ligne[1],"duree":ligne[2]}
+        list_dictionnaire.append(dictionnaire)
+    return list_dictionnaire
+
+
 def calculer_duree_chanson(dictionnaire_musique):
     duree_chanson = 0
     for ligne in dictionnaire_musique:
@@ -188,21 +196,24 @@ def modifier_note(dictionnaire_musique):
     Args:
         dictionnaire_musique (list): Liste de dictionnaire représentant les notes de la chanson
     """
-    position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
-    note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
-    intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
-    duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
+    if dictionnaire_musique == []:
+        print(Fore.RED + f"Erreur : la chanson est vide.")
+    else:
+        position_note = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
+        note = demander_note("aweille le sol4: ", FREQUENCES_EXTENDED)
+        intensite = demander_valeur(f"Intensité (entre {INTENSITE_MIN} et {INTENSITE_MAX}): ", INTENSITE_MIN, INTENSITE_MAX)
+        duree = demander_duree(f"Durée (entre {DUREE_MIN} et {DUREE_MAX}): ", DUREE_MIN, DUREE_MAX)
 
-    for ligne in range(len(dictionnaire_musique)):
-        if ligne == position_note -1:
-            print(dictionnaire_musique[ligne])
-            dictionnaire_musique[ligne]["note"]=note
-            dictionnaire_musique[ligne]["intensite"]=intensite
-            dictionnaire_musique[ligne]["duree"]=duree
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-            print(f"La note à la position {position_note} à été changé pour {note}.")
-    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
-    return duree_chanson
+        for ligne in range(len(dictionnaire_musique)):
+            if ligne == position_note -1:
+                print(dictionnaire_musique[ligne])
+                dictionnaire_musique[ligne]["note"]=note
+                dictionnaire_musique[ligne]["intensite"]=intensite
+                dictionnaire_musique[ligne]["duree"]=duree
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+                print(f"La note à la position {position_note} à été changé pour {note}.")
+        duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+        return duree_chanson
 
 def supprimer_note_csv(dictionnaire_musique):
     """Supprime la note à la position choisie par l'utilisateur
@@ -211,17 +222,29 @@ def supprimer_note_csv(dictionnaire_musique):
     Args:
         dictionnaire_musique (list): liste des notes de la chanson
     """
-    note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
-    
-    for ligne in range(len(dictionnaire_musique)):
-        if ligne == note_enlevee-1:
-            dictionnaire_musique.pop(ligne)
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-            print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
-    duree_chanson = calculer_duree_chanson(dictionnaire_musique)
-    return duree_chanson
+    if dictionnaire_musique == []:
+        print(Fore.RED + f"Erreur : la chanson est vide.")
+    else:
+        note_enlevee = lire_entier(f"Numéro de la note (1 à {len(dictionnaire_musique)}) : ",1,len(dictionnaire_musique))
+        
+        for ligne in range(len(dictionnaire_musique)):
+            if ligne == note_enlevee-1:
+                dictionnaire_musique.pop(ligne)
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+                print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
+        duree_chanson = calculer_duree_chanson(dictionnaire_musique)
+        return duree_chanson
             
 def recommencer_chanson(dictionnaire_musique):
+    """Vide la chanson (la liste de dictionnaire)
+
+    Args:
+        dictionnaire_musique (list): liste de dictionnaires des dnotes de la chanson
+
+    Returns:
+        list: liste de dictionnaire vide 
+        int: duréee de la chanson
+    """
     dictionnaire_musique = []
     sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
     print(Fore.GREEN + f"Chanson.csv vidé.")
@@ -229,18 +252,21 @@ def recommencer_chanson(dictionnaire_musique):
     return dictionnaire_musique, duree_chanson
 
 def exporter_pour_sapin(dictionnaire_musique):
-    liste_options_export = ["1. Dominic","2. David"]
-    choix = afficher_menu_export("",liste_options_export)
-    valide = False
-    while not valide:
-        if choix == 1:
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-            print(f"nice")
-            valide = True
-        elif choix == 2:
-            sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
-            print(f"nice mais json")
-            valide = True
+    if len(dictionnaire_musique) < 20 :
+            print(Fore.RED + f"Erreur : exportation refusée, au moins 20 notes sont requises ({len(dictionnaire_musique)} notes).")
+    else:
+        liste_options_export = ["1. Dominic","2. David"]
+        choix = afficher_menu_export("",liste_options_export)
+        valide = False
+        while not valide:
+            if choix == 1:
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+                print(f"nice")
+                valide = True
+            elif choix == 2:
+                sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
+                print(f"nice mais json")
+                valide = True
 
 ##########################################################
 #definition du main
@@ -256,7 +282,9 @@ def main():
     while not valide:
         match choix:
             case 1 :
+                dictionnaire_musique = conversion_vers_list_de_dictionnaires(CHANSON_DEPART)
                 afficher_musique(dictionnaire_musique)
+                dictionnaire_musique = conversion_vers_list_de_dictionnaires_exportation(CHANSON_DEPART)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
