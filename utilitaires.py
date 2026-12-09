@@ -170,8 +170,14 @@ def charger_liste_csv(nom_de_fichier):
 #####################################################################
 
 def sauvegarder_liste_json(liste_valeurs, nom_de_fichier):
+    
+    liste = []
+    for ligne in liste_valeurs:
+        convertisseur_vers_liste = [ligne["note"],int(ligne["intensite"]),int(ligne["duree"])]
+        liste.append(convertisseur_vers_liste)
+
     with open(nom_de_fichier, "w", encoding="utf-8") as fichier:
-        json.dump(liste_valeurs, fichier, indent=4, ensure_ascii=False)
+        json.dump(liste, fichier, indent=4, ensure_ascii=False)
 
 def charger_liste_json(nom_de_fichier):
     with open(nom_de_fichier, "r", encoding="utf-8") as fichier:
