@@ -137,21 +137,41 @@ def afficher_musique(dictionnaire_musique):
 
     
 def demander_note(message, FREQUENCES):
+    """demande une note de musique et valide si elle existe dans la liste FREQUENCES
+
+    Args:
+        message (str): str affichant la demande d'input
+        FREQUENCES (list): liste des fréquences disponibles
+
+    Returns:
+        str: la note choisie et validé
+    """
     valide = False
     while not valide:
         try:
           choix = input(message).upper()
           if choix in FREQUENCES:
-               print(f"Ton choix est: {choix} (bof)")
+               print(f"Ton choix est: {choix} ")
                valide = True
           else:
               print(Fore.RED+"cette note est invalide")
         except KeyError:
-               print("va chier")
+               print("Erreur : clé invalide")
     return choix
     
 
-def demander_valeur(message, minimum=0, maximum=5000): #utilisé majoritairement pour demander l'intensité d'une note/LED
+def demander_valeur(message, minimum=0, maximum=5000):
+    """Principalement utiliser pour demander la valeur de l'intensitée de la note
+
+    Args:
+        message (str): str affichant la demande d'input
+        minimum (int, optional): minimum de la valeur. Defaults to 0.
+        maximum (int, optional): maximum de la valeur. Defaults to 5000.
+
+    Returns:
+        int: retourne la valeur
+    """
+
     valide = False
     while not valide:
         try:
@@ -165,6 +185,17 @@ def demander_valeur(message, minimum=0, maximum=5000): #utilisé majoritairement
     return valeur
 
 def demander_duree(message, minimum=0, maximum=5000):
+    """Demande la durée d'une note (ms) 
+
+    Args:
+        message (str): str affichant la demande d'input
+        minimum (int, optional): minimum de la valeur. Defaults to 0.
+        maximum (int, optional): maximum de la valeur. Defaults to 5000.
+
+    Returns:
+        int: retourne la valeur
+    """
+
     valide = False
     while not valide:
         try:
@@ -195,7 +226,15 @@ def ajouter_note(dictionnaire_musique): #doccccccc
     return duree_chanson
 
 
-def inserer_note(dictionnaire_musique): #doccccccc
+def inserer_note(dictionnaire_musique):
+    """insérer une note à travers le fichier csv
+
+    Args:
+        dictionnaire_musique (list): liste contenant la chanson
+
+    Returns:
+        int: retourne la durée totale de la chanson (ms) après modification
+    """
 
     if len(dictionnaire_musique) == 0:
         print("Commencez cette chanson vierge!")
@@ -294,20 +333,26 @@ def recommencer_chanson(dictionnaire_musique):
     return dictionnaire_musique, duree_chanson
 
 def exporter_pour_sapin(dictionnaire_musique):
+    """exporte la liste de la chanson en format csv ou json selon le choix de l'utilisateur
+
+    Args:
+        dictionnaire_musique (list): liste de dictionnaires des notes de la chanson
+    """
+
     if len(dictionnaire_musique) < 20 :
             print(Fore.RED + f"Erreur : exportation refusée, au moins 20 notes sont requises ({len(dictionnaire_musique)} notes).")
     else:
-        liste_options_export = ["1. Dominic","2. David"]
+        liste_options_export = ["1. Vintage (csv)","2. Moderne (json)"]
         choix = afficher_menu_export("",liste_options_export)
         valide = False
         while not valide:
             if choix == 1:
                 sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-                print(f"nice")
+                print(f"Votre chanson à été exportée au format csv")
                 valide = True
             elif choix == 2:
                 sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
-                print(f"nice mais json")
+                print(f"Votre chanson à été exportée au format json")
                 valide = True
 
 ##########################################################
