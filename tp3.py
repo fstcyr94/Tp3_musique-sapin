@@ -39,7 +39,7 @@ FREQUENCES_EXTENDED = {
 #imports
 from colorama import Fore, Style, init
 from donnees_tp3 import SILENCE,INTENSITE_MIN,INTENSITE_MAX,DUREE_MIN,DUREE_MAX,DUREE_PAS,SILENCE_MAX,DUREE_CHANSON_MAX,NOTES_MIN_SAPIN,CHANSON_DEPART, FREQUENCES
-from utilitaires_main import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_menu_export,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
+from utilitaires import lire_texte,lire_entier,sauvegarder_liste_csv,charger_liste_csv,sauvegarder_liste_json,charger_liste_json,afficher_menu,afficher_menu_export,afficher_bienvenue,afficher_separateur,sauvegarder_liste_dictionnaires_csv
 
 init(autoreset=True)
 
@@ -348,11 +348,11 @@ def exporter_pour_sapin(dictionnaire_musique):
         while not valide:
             if choix == 1:
                 sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-                print(f"Votre chanson à été exportée au format csv")
+                print(Fore.GREEN + f"Votre chanson à été exportée au format csv")
                 valide = True
             elif choix == 2:
                 sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
-                print(f"Votre chanson à été exportée au format json")
+                print(Fore.GREEN +f"Votre chanson à été exportée au format json")
                 valide = True
 
 ##########################################################
