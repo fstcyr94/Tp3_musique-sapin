@@ -386,8 +386,6 @@ def main():
     afficher_bienvenue("Le sapin musical",50)
     dictionnaire_musique = charger_liste_csv("chanson.csv")
     sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-    print(Fore.GREEN + f"Chanson.csv créé à partir de la dernière chanson enregistrée.")
-    sauvegarder_liste_json(dictionnaire_musique,"chanson.json")
     print(Fore.GREEN + f"Chanson.json créé à partir de la chanson de départ.")
     dictionnaire_musique = conversion_vers_list_de_dictionnaires_depart(dictionnaire_musique)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
