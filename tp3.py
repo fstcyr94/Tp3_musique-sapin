@@ -384,7 +384,7 @@ def exporter_pour_sapin(dictionnaire_musique, nom_fichier):
 #definition du main
 def main():
     afficher_bienvenue("Le sapin musical",50)
-    nom_fichier = lire_texte("Quelle chanson veux-tu charger? : ")
+    nom_fichier = lire_texte("Quelle chanson veux-tu charger? (csv seulement) : ")
     dictionnaire_musique = charger_liste_csv(nom_fichier)
     sauvegarder_liste_csv(dictionnaire_musique,ENTETE,nom_fichier)
     print(Fore.GREEN + f"{nom_fichier} créé à partir de la chanson de départ.")
