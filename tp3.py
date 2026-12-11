@@ -26,6 +26,7 @@ FREQUENCES_EXTENDED = {
     "RED5":622,
     "MI5": 659,
     "FA5": 698,
+    "FAD5":740,
     "SOL5": 784,
     "SOLD5": 831,
     "LA5": 880,
