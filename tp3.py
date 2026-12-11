@@ -225,7 +225,7 @@ def demander_duree(message, minimum=0, maximum=5000):
     return valeur      
      
 
-def ajouter_note(dictionnaire_musique):
+def ajouter_note(dictionnaire_musique, nom_fichier):
     """ajouter une note à travers le fichier csv
 
     Args:
@@ -246,12 +246,12 @@ def ajouter_note(dictionnaire_musique):
         else:
             dictionnaire_musique.append({"note":note,"intensite":intensite,"duree":duree})
             valide = True
-    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     return duree_chanson
 
 
-def inserer_note(dictionnaire_musique):
+def inserer_note(dictionnaire_musique, nom_fichier):
     """insérer une note à travers le fichier csv
 
     Args:
@@ -282,13 +282,13 @@ def inserer_note(dictionnaire_musique):
         if ligne == position_note -1:
             print(dictionnaire_musique[ligne])
             dictionnaire_musique.insert(ligne,{"note":note,"intensite":intensite,"duree":duree})
-            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+            sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
             print(f"La note à la position {position_note} à été changé pour {note}.")
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     return duree_chanson
     
 
-def modifier_note(dictionnaire_musique):
+def modifier_note(dictionnaire_musique, nom_fichier):
     """Modifie la note, l'intensité et la durée selon ce que l'utilisateur décide à la position choisie par l'utilisateur dans la chanson.
 
     Args:
@@ -316,12 +316,12 @@ def modifier_note(dictionnaire_musique):
                 dictionnaire_musique[ligne]["note"]=note
                 dictionnaire_musique[ligne]["intensite"]=intensite
                 dictionnaire_musique[ligne]["duree"]=duree
-                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
                 print(f"La note à la position {position_note} à été changé pour {note}.")
         duree_chanson = calculer_duree_chanson(dictionnaire_musique)
         return duree_chanson
 
-def supprimer_note_csv(dictionnaire_musique):
+def supprimer_note_csv(dictionnaire_musique, nom_fichier):
     """Supprime la note à la position choisie par l'utilisateur
     Enregistre dans un fichier .csv
 
@@ -336,12 +336,12 @@ def supprimer_note_csv(dictionnaire_musique):
         for ligne in range(len(dictionnaire_musique)):
             if ligne == note_enlevee-1:
                 dictionnaire_musique.pop(ligne)
-                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-                print(Fore.GREEN + f"Chanson.csv sauvegardé ({len(dictionnaire_musique)} notes).")
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
+                print(Fore.GREEN + f"{nom_fichier} sauvegardé ({len(dictionnaire_musique)} notes).")
         duree_chanson = calculer_duree_chanson(dictionnaire_musique)
         return duree_chanson
             
-def recommencer_chanson(dictionnaire_musique):
+def recommencer_chanson(dictionnaire_musique, nom_fichier):
     """Vide la chanson (la liste de dictionnaire)
 
     Args:
@@ -352,12 +352,12 @@ def recommencer_chanson(dictionnaire_musique):
         int: duréee de la chanson
     """
     dictionnaire_musique = []
-    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-    print(Fore.GREEN + f"Chanson.csv vidé.")
+    sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
+    print(Fore.GREEN + f"{nom_fichier} vidé.")
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     return dictionnaire_musique, duree_chanson
 
-def exporter_pour_sapin(dictionnaire_musique):
+def exporter_pour_sapin(dictionnaire_musique, nom_fichier):
     """exporte la liste de la chanson en format csv ou json selon le choix de l'utilisateur
 
     Args:
@@ -372,7 +372,7 @@ def exporter_pour_sapin(dictionnaire_musique):
         valide = False
         while not valide:
             if choix == 1:
-                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,"chanson.csv")
+                sauvegarder_liste_dictionnaires_csv(dictionnaire_musique,ENTETE,nom_fichier)
                 print(Fore.GREEN + f"Votre chanson à été exportée au format csv")
                 valide = True
             elif choix == 2:
@@ -384,9 +384,10 @@ def exporter_pour_sapin(dictionnaire_musique):
 #definition du main
 def main():
     afficher_bienvenue("Le sapin musical",50)
-    dictionnaire_musique = charger_liste_csv("chanson.csv")
-    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,"chanson.csv")
-    print(Fore.GREEN + f"Chanson.json créé à partir de la chanson de départ.")
+    nom_fichier = lire_texte("Quelle chanson veux-tu charger? : ")
+    dictionnaire_musique = charger_liste_csv(nom_fichier)
+    sauvegarder_liste_csv(dictionnaire_musique,ENTETE,nom_fichier)
+    print(Fore.GREEN + f"{nom_fichier} créé à partir de la chanson de départ.")
     dictionnaire_musique = conversion_vers_list_de_dictionnaires_depart(dictionnaire_musique)
     duree_chanson = calculer_duree_chanson(dictionnaire_musique)
     choix = afficher_menu("",LISTE_OPTIONS)
@@ -400,27 +401,27 @@ def main():
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 2 :
-                duree_chanson = ajouter_note(dictionnaire_musique)
+                duree_chanson = ajouter_note(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
                 
             case 3 :
-                duree_chanson = inserer_note(dictionnaire_musique)
+                duree_chanson = inserer_note(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 4 :
-                duree_chanson = modifier_note(dictionnaire_musique)
+                duree_chanson = modifier_note(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 5 :
-                duree_chanson = supprimer_note_csv(dictionnaire_musique)
+                duree_chanson = supprimer_note_csv(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 6 :
-                exporter_pour_sapin(dictionnaire_musique)
+                exporter_pour_sapin(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 7 :
-                dictionnaire_musique,duree_chanson = recommencer_chanson(dictionnaire_musique)
+                dictionnaire_musique,duree_chanson = recommencer_chanson(dictionnaire_musique, nom_fichier)
                 choix = afficher_menu("",LISTE_OPTIONS)
 
             case 0 :
